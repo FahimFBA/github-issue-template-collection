@@ -11,7 +11,7 @@ Thanks for helping improve this collection. Corrections and new templates are bo
 
 A Markdown template needs `name`, `about`, `title` and `labels` in its front matter. Put guidance in HTML comments so that it does not appear in the submitted issue.
 
-Please submit the template itself rather than a link to another repository. Contribute only text that you wrote or have permission to share under the [MIT license](LICENSE). Promotional links are not accepted.
+Please submit the template itself rather than a link to another repository. Contribute only text that you wrote or have permission to share under the [MIT license](LICENSE). Templates that need their own license or copyright notice are not accepted, because everything here should be simple to copy under one license. Promotional links are not accepted either.
 
 Files in `.github/ISSUE_TEMPLATE/` are the active templates for this repository, so new templates do not belong there.
 
