@@ -1,0 +1,12 @@
+{
+  "name": "github-issue-template-collection",
+  "description": "GitHub issue templates for software, operations, community, data and more.",
+  "owner": { "name": "FahimFBA" },
+  "plugins": [
+    {
+      "name": "issue-templates",
+      "source": "./",
+      "description": "Browse a collection of GitHub issue templates and add the ones you choose to your repository."
+    }
+  ]
+}

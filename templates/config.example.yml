@@ -1,0 +1,9 @@
+# Copy to .github/ISSUE_TEMPLATE/config.yml and replace the example URLs.
+blank_issues_enabled: false
+contact_links:
+  - name: "Questions and discussion"
+    url: "https://github.com/OWNER/REPO/discussions"
+    about: "Ask questions and share ideas here."
+  - name: "Report a security vulnerability"
+    url: "https://github.com/OWNER/REPO/security/advisories/new"
+    about: "Report vulnerabilities privately. Private reporting must be enabled in the repository settings."

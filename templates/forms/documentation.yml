@@ -1,0 +1,33 @@
+name: "Documentation"
+description: "Report a documentation problem or gap"
+title: "📝[DOCS] "
+labels: ["documentation"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: "Page"
+      description: "Link the page, or name the missing topic."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem"
+      description: "What is wrong, unclear or missing?"
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "Suggestion"
+      description: "How should it read?"
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Before submitting"
+      options:
+        - label: "I searched existing issues for duplicates."
+          required: true
