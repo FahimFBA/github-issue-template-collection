@@ -28,4 +28,12 @@ The same tests run on every pull request.
 
 ## Release a plugin update
 
-Maintainers: raise `version` in `.claude-plugin/plugin.json` and add a matching section to [CHANGELOG.md](CHANGELOG.md). Installed users receive changes only when the version changes.
+Maintainers:
+
+1. Raise `version` in `.claude-plugin/plugin.json`.
+2. Add a matching section at the top of [CHANGELOG.md](CHANGELOG.md), with a heading such as `## 1.1.0 - 2027-02-01`.
+3. Push both changes to `main` together.
+
+The [Release workflow](.github/workflows/release.yml) then runs the tests and publishes a GitHub release with that section as its notes. If the version is already released, it does nothing. To collect notes before a release, put them under `## Unreleased`, above the released versions.
+
+Installed users receive changes only when the version changes.

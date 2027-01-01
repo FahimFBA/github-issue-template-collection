@@ -4,6 +4,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
+import { latestRelease } from '../scripts/release-notes.js';
 
 const root = process.env.COLLECTION_ROOT ?? fileURLToPath(new URL('..', import.meta.url));
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\r\n', '\n');
@@ -19,7 +20,8 @@ const files = [...list('.github/ISSUE_TEMPLATE'), ...list('templates')].filter(
 const markdown = files.filter((file) => file.endsWith('.md'));
 const forms = files.filter((file) => file.endsWith('.yml'));
 const readme = read('README.md');
-const links = [...readme.matchAll(/\]\((?!https?:|#)([^)]+)\)/g)].map((match) => match[1]);
+const localLinks = (text) => [...text.matchAll(/\]\((?!https?:|#)([^)]+)\)/g)].map((match) => match[1]);
+const links = localLinks(readme);
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
 
 function parseMarkdown(file) {
@@ -105,9 +107,11 @@ test('README lists every template exactly once', () => {
   assert.deepEqual(listed.toSorted(), files.toSorted());
 });
 
-test('README links point to existing files', () => {
-  assert.deepEqual(links.filter((link) => !fs.existsSync(path.join(root, link))), []);
-});
+for (const file of fs.readdirSync(root).filter((name) => name.endsWith('.md'))) {
+  test(`${file} links point to existing files`, () => {
+    assert.deepEqual(localLinks(read(file)).filter((link) => !fs.existsSync(path.join(root, link))), []);
+  });
+}
 
 test('README states the correct number of templates', () => {
   assert.equal(Number(readme.match(/This collection has (\d+) templates/)?.[1]), files.length);
@@ -121,7 +125,21 @@ test('plugin and marketplace manifests agree', () => {
   assert.ok(entry, 'plugin is missing from the marketplace');
   assert.equal(entry.source, './');
   assert.ok(readme.includes(`/plugin install ${plugin.name}@${marketplace.name}`));
-  assert.ok(read('CHANGELOG.md').includes(`## ${plugin.version}`), 'version is missing from CHANGELOG.md');
+});
+
+test('the newest CHANGELOG version matches the plugin version', () => {
+  const plugin = JSON.parse(read('.claude-plugin/plugin.json'));
+  assert.equal(latestRelease(read('CHANGELOG.md')).version, plugin.version);
+});
+
+test('release notes contain only the newest released section', () => {
+  const changelog =
+    '# Changelog\n\n## Unreleased\n\n- Later\n\n## 1.1.0 - 2027-02-01\n\n### Added\n\n- New\n\n## 1.0.0 - 2027-01-01\n\n- Old\n';
+  const expected = { version: '1.1.0', notes: '### Added\n\n- New' };
+  assert.deepEqual(latestRelease(changelog), expected);
+  assert.deepEqual(latestRelease(changelog.replaceAll('\n', '\r\n')), expected);
+  assert.throws(() => latestRelease('## 1.0.0 - 2027-01-01\n'), /no notes/);
+  assert.throws(() => latestRelease('## Unreleased\n\n- Later\n'), /no released version/);
 });
 
 test('skill metadata is valid and its paths exist', () => {
