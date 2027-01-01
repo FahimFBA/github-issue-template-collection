@@ -4,9 +4,9 @@
 
 Collections of a lot of Issue Templates for your GitHub repository
 
-[![Demo: a vague issue, the 64 templates, and the Claude Code plugin adding two of them to a repository](assets/demo.gif)](assets/demo.mp4)
+[![Demo: a vague issue, the 64 templates, and the Claude Code plugin adding two of them to a repository](assets/demo.gif)](https://www.youtube.com/watch?v=ISA6_24ldt8)
 
-[Watch the full-quality video](assets/demo.mp4) (28 seconds, no sound)
+[Watch the demo with sound on YouTube](https://www.youtube.com/watch?v=ISA6_24ldt8) (28 seconds), or [play the silent MP4](assets/demo.mp4).
 
 This collection has 64 templates for software, operations, community, data, games, hardware and more.
 
