@@ -6,7 +6,7 @@ Collections of a lot of Issue Templates for your GitHub repository
 
 [![Demo: a vague issue, the 64 templates, and the Claude Code plugin adding two of them to a repository](assets/demo.gif)](https://www.youtube.com/watch?v=ISA6_24ldt8)
 
-[Watch the demo with sound on YouTube](https://www.youtube.com/watch?v=ISA6_24ldt8) (28 seconds), or [play the silent MP4](assets/demo.mp4).
+[Watch the demo with sound on YouTube](https://www.youtube.com/watch?v=ISA6_24ldt8) (28 seconds), or [download the silent MP4](https://github.com/FahimFBA/github-issue-template-collection/raw/main/assets/demo.mp4) (3.3 MB).
 
 This collection has 64 templates for software, operations, community, data, games, hardware and more.
 
