@@ -1,4 +1,7 @@
 # github-issue-template-collection
+
+[![Test](https://github.com/FahimFBA/github-issue-template-collection/actions/workflows/test.yml/badge.svg)](https://github.com/FahimFBA/github-issue-template-collection/actions/workflows/test.yml)
+
 Collections of a lot of Issue Templates for your GitHub repository
 
 This collection has 64 templates for software, operations, community, data, games, hardware and more.
@@ -168,9 +171,10 @@ Forms with required fields and dropdowns.
 | [📝 Documentation](templates/forms/documentation.yml) | Report a documentation problem or gap |
 | [❓ Question](templates/forms/question.yml) | Ask how something works |
 | [♿ Accessibility Issue](templates/forms/accessibility.yml) | Report an accessibility barrier |
+
 ## Contributing
 
-Is a template missing? Open a pull request that adds the template file to the matching folder in `templates/` and a row to this README. Please submit the file itself rather than a link to another repository.
+Is a template missing? See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add one and run the tests.
 
 ## License
 

@@ -1,0 +1,10 @@
+{
+  "name": "github-issue-template-collection",
+  "private": true,
+  "description": "Tests for the GitHub issue template collection",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" },
+  "devDependencies": { "js-yaml": "^4.1.0" }
+}
