@@ -1,0 +1,10 @@
+{
+  "name": "issue-templates",
+  "description": "Browse a collection of GitHub issue templates and add the ones you choose to your repository.",
+  "version": "1.0.0",
+  "author": { "name": "FahimFBA", "url": "https://github.com/FahimFBA" },
+  "homepage": "https://github.com/FahimFBA/github-issue-template-collection",
+  "repository": "https://github.com/FahimFBA/github-issue-template-collection",
+  "license": "MIT",
+  "keywords": ["github", "issue-templates", "issue-forms"]
+}
