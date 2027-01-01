@@ -178,8 +178,10 @@ Forms with required fields and dropdowns.
 
 ## Contributing
 
-Is a template missing? See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add one and run the tests.
+Is a template missing? See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add one and run the tests. Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+To report a vulnerability, see the [security policy](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except the [Code of Conduct](CODE_OF_CONDUCT.md), which is adapted from the Contributor Covenant under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
